@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social Media Post Scheduler</title>
+<meta name="description" content="Plan and schedule your social media posts for YouTube, Facebook, Instagram, X, Threads and LinkedIn. Write a caption, pick platforms and time, and manage your queue and calendar.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9259862914768958" crossorigin="anonymous"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#0f1222;color:#eef0ff}
+header{padding:20px 16px 8px;max-width:860px;margin:auto}h1{margin:0;font-size:26px}.sub{color:#aab0d6;font-size:14px;margin-top:6px;line-height:1.5}
+main{max-width:860px;margin:auto;padding:12px 16px 60px}
+.card{background:#1a1e38;border:1px solid #2c3260;border-radius:16px;padding:16px;margin:14px 0}
+label{display:block;font-size:13px;color:#aab0d6;margin:12px 0 6px}
+textarea,input,select{width:100%;background:#11142b;color:#fff;border:1px solid #353c73;border-radius:10px;padding:12px;font-size:16px}
+textarea{min-height:100px;resize:vertical}
+.platforms{display:flex;flex-wrap:wrap;gap:8px}
+.plat{border:1px solid #353c73;background:#11142b;color:#cfd4ff;border-radius:999px;padding:9px 14px;font-size:14px;cursor:pointer}
+.plat.on{background:#5b5ff0;color:#fff;border-color:#5b5ff0}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
+button.main{width:100%;background:#5b5ff0;color:#fff;border:0;border-radius:12px;padding:14px;font-size:16px;font-weight:700;margin-top:16px;cursor:pointer}
+button.ghost{background:#262b52;color:#fff;border:1px solid #353c73;border-radius:10px;padding:10px 14px;cursor:pointer;font-size:14px}
+.tabs{display:flex;gap:8px;margin:18px 0 4px}
+.tabs button{flex:1;background:#1a1e38;color:#aab0d6;border:1px solid #2c3260;border-radius:12px;padding:12px;font-size:15px;cursor:pointer}
+.tabs button.on{background:#5b5ff0;color:#fff}
+.post{border-top:1px solid #2c3260;padding:14px 0}.post:first-child{border-top:0}
+.meta{font-size:13px;color:#aab0d6;margin:6px 0;line-height:1.6}
+.badge{display:inline-block;background:#262b52;border-radius:999px;padding:2px 10px;font-size:12px;margin-right:6px}
+.badge.due{background:#7a3b12;color:#ffd9a8}.badge.done{background:#14532d;color:#b7f4c9}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.actions button{background:#262b52;color:#fff;border:1px solid #353c73;border-radius:9px;padding:8px 12px;cursor:pointer;font-size:13px}
+.empty{color:#aab0d6;text-align:center;padding:24px 8px;line-height:1.6}
+.day{font-weight:700;margin:16px 0 4px;color:#cfd4ff}
+.note{font-size:13px;color:#aab0d6;line-height:1.6}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:#262b52;color:#fff;padding:12px 18px;border-radius:12px;display:none;z-index:9;max-width:90%;text-align:center}
+img.media{max-width:100%;border-radius:12px;margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+<h1>Social Media Post Scheduler</h1>
+<p class="sub">Caption likho, platform chuno, time set karo — post queue me aa jayega. Time aane par yahan se copy karke apne platform par post karo. Data isi phone/browser me save rehta hai.</p>
+</header>
+<main>
+<section class="card">
+<h2 style="margin:0;font-size:18px">Naya post</h2>
+<label>Caption / post text</label>
+<textarea id="text" placeholder="Apna caption yahan likho..."></textarea>
+<div class="row">
+<div><label>Topic (caption idea ke liye)</label><input id="topic" placeholder="Jaise: fitness tip, new video"></div>
+<div><label>Tone</label><select id="tone"><option>Friendly</option><option>Motivational</option><option>Funny</option><option>Professional</option></select></div>
+</div>
+<button class="ghost" id="ideaBtn" style="margin-top:12px">Caption idea banao</button>
+<p class="note">Caption idea ready-made style me banta hai — AI wala hissa abhi manual hai, idea ko apne hisaab se badal lo.</p>
+<label>Platform chuno</label>
+<div class="platforms" id="platforms"></div>
+<div class="row">
+<div><label>Date aur time</label><input type="datetime-local" id="when"></div>
+<div><label>Media link (photo/video, optional)</label><input id="media" placeholder="https://..."></div>
+</div>
+<button class="main" id="saveBtn">Schedule karo</button>
+</section>
+
+<div class="tabs">
+<button id="tabQueue" class="on">Queue</button>
+<button id="tabCal">Calendar</button>
+</div>
+<section class="card" id="listCard"><div id="list"></div></section>
+<p class="note">Note: Ye tool khud post nahi karta. Time aane par "Copy karo" dabao aur platform par paste karke post kar do, phir "Posted" mark kar do.</p>
+</main>
+<div id="toast"></div>
+<script>
+const PLATFORMS=["YouTube","Facebook","Instagram","X","Threads","LinkedIn"];
+let selected=new Set(["YouTube","Facebook"]);
+let posts=JSON.parse(localStorage.getItem("smps_posts")||"[]");
+let view="queue";
+const $=id=>document.getElementById(id);
+function toast(m){const t=$("toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",2600)}
+function save(){localStorage.setItem("smps_posts",JSON.stringify(posts))}
+function renderPlatforms(){
+  $("platforms").innerHTML=PLATFORMS.map(p=>`<button type="button" class="plat ${selected.has(p)?"on":""}" data-p="${p}">${p}</button>`).join("");
+  document.querySelectorAll(".plat").forEach(b=>b.onclick=()=>{const p=b.dataset.p;selected.has(p)?selected.delete(p):selected.add(p);renderPlatforms()});
+}
+const IDEAS={
+ Friendly:t=>[`Aaj ka din ${t} ke naam! Aapko kaisa laga? Comment me batao 👇`,`${t} — chhoti si baat, bada asar. Save kar lo, kaam aayega!`],
+ Motivational:t=>[`Rukna mat. ${t} hi tumhe aage le jayega. Aaj se shuru karo 💪`,`Har din ek kadam. ${t} me jeet unhi ki hoti hai jo haar nahi maante.`],
+ Funny:t=>[`${t} sunke hasi aa gayi? Ruko, poora dekho 😄`,`${t} — ye wala scene sabke saath hota hai, sach bolo! 😂`],
+ Professional:t=>[`${t}: key insights and practical takeaways. Full details in the post.`,`Sharing my notes on ${t}. Feedback welcome.`]
+};
+const TAGS={YouTube:"#shorts #viral",Facebook:"#facebookreels #viral",Instagram:"#reels #instagood #viral",X:"#trending",Threads:"#threads",LinkedIn:"#growth #learning"};
+$("ideaBtn").onclick=()=>{
+  const topic=$("topic").value.trim()||"aaj ki post";
+  const arr=IDEAS[$("tone").value];const cap=arr[Math.floor(Math.random()*arr.length)];
+  const tags=[...new Set([...selected].flatMap(p=>(TAGS[p]||"").split(" ")))].join(" ");
+  $("text").value=cap+(tags?"\n"+tags:"");toast("Caption idea taiyaar — badal kar apna bana lo");
+};
+$("saveBtn").onclick=()=>{
+  const text=$("text").value.trim();
+  if(!text){toast("Pehle caption likho");return}
+  if(!selected.size){toast("Kam se kam ek platform chuno");return}
+  const when=$("when").value?new Date($("when").value).getTime():Date.now();
+  posts.push({id:Date.now(),text,platforms:[...selected],when,media:$("media").value.trim(),status:"scheduled"});
+  posts.sort((a,b)=>a.when-b.when);save();render();
+  $("text").value="";$("media").value="";toast("Post schedule ho gaya ✅");
+};
+function fmt(ts){return new Date(ts).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})}
+function postHtml(p){
+  const due=p.status==="scheduled"&&p.when<=Date.now();
+  const badge=p.status==="posted"?'<span class="badge done">Posted</span>':due?'<span class="badge due">Time ho gaya — post karo</span>':'<span class="badge">Scheduled</span>';
+  const media=p.media?(/\.mp4($|\?)/i.test(p.media)?`<div class="meta">Media: <a href="${p.media}" target="_blank" rel="noopener" style="color:#9db4ff">${p.media}</a></div>`:`<img class="media" src="${p.media}" alt="">`):"";
+  return `<div class="post"><div>${p.text.replace(/</g,"&lt;").replace(/\n/g,"<br>")}</div>
+  <div class="meta">${badge} ${p.platforms.join(" • ")}<br>${fmt(p.when)}</div>${media}
+  <div class="actions">
+    <button data-act="copy" data-id="${p.id}">Copy karo</button>
+    <button data-act="toggle" data-id="${p.id}">${p.status==="posted"?"Wapas scheduled karo":"Posted mark karo"}</button>
+    <button data-act="dup" data-id="${p.id}">Duplicate (kal ke liye)</button>
+    <button data-act="del" data-id="${p.id}">Delete</button>
+  </div></div>`;
+}
+function render(){
+  $("tabQueue").classList.toggle("on",view==="queue");
+  $("tabCal").classList.toggle("on",view==="cal");
+  if(!posts.length){$("list").innerHTML='<div class="empty">Abhi koi post nahi hai.<br>Upar caption likhkar pehla post schedule karo.</div>';return}
+  if(view==="queue"){$("list").innerHTML=posts.map(postHtml).join("")}
+  else{
+    const groups={};
+    posts.forEach(p=>{const d=new Date(p.when).toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"});(groups[d]=groups[d]||[]).push(p)});
+    $("list").innerHTML=Object.entries(groups).map(([d,ps])=>`<div class="day">${d}</div>`+ps.map(postHtml).join("")).join("");
+  }
+  document.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>{
+    const p=posts.find(x=>x.id==b.dataset.id);if(!p)return;
+    if(b.dataset.act==="copy"){navigator.clipboard.writeText(p.text).then(()=>toast("Caption copy ho gaya — platform par paste karo"))}
+    if(b.dataset.act==="toggle"){p.status=p.status==="posted"?"scheduled":"posted";save();render()}
+    if(b.dataset.act==="dup"){posts.push({...p,id:Date.now(),when:p.when+86400000,status:"scheduled"});posts.sort((a,b)=>a.when-b.when);save();render();toast("Kal ke liye copy ban gaya")}
+    if(b.dataset.act==="del"){if(confirm("Ye post delete kar du?")){posts=posts.filter(x=>x.id!==p.id);save();render()}}
+  });
+}
+$("tabQueue").onclick=()=>{view="queue";render()};
+$("tabCal").onclick=()=>{view="cal";render()};
+const now=new Date(Date.now()+3600000);now.setMinutes(0);
+$("when").value=now.toISOString().slice(0,16);
+renderPlatforms();render();
+</script>
+</body>
+</html>
