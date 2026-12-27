@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blueprint: Animated Patent-Sheet Explainers for Your AI Agent — Manoj Verma</title>
+<meta name="description" content="Blueprint is a free AI agent skill that explains how a system works as an animated Victorian patent sheet — numbered parts drawn in one by one, with a plain sentence for every step.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5970291566060627" crossorigin="anonymous"></script>
+<style>
+body{font-family:Georgia,serif;max-width:680px;margin:0 auto;padding:24px 18px;color:#222;line-height:1.7;background:#fff}
+a{color:#0b5fff;text-decoration:none} a:hover{text-decoration:underline}
+header{border-bottom:3px solid #0b5fff;padding-bottom:12px;margin-bottom:24px}
+h1{font-size:30px;margin:0 0 6px;line-height:1.3} header p{margin:0;color:#555;font-size:15px}
+h2{font-size:22px;margin-top:32px}
+ul,ol{padding-left:22px} li{margin:8px 0}
+.box{background:#f4f7ff;border-left:4px solid #0b5fff;padding:14px 18px;margin:20px 0}
+code{background:#f0f0f0;padding:2px 6px;border-radius:4px;font-size:15px}
+footer{border-top:1px solid #ddd;margin-top:40px;padding-top:12px;color:#777;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+<h1>Blueprint: Animated Patent-Sheet Explainers for Your AI Agent</h1>
+<p>27 December 2026 &bull; AI skills &bull; <a href="../index.html">Home</a> &bull; <a href="../skills.html">AI Skills Library</a></p>
+</header>
+
+<p>Explaining how a piece of software works usually means choosing between a wall of text and a diagram where everything appears at once. <strong>Blueprint</strong> offers a third way. It is a free skill for an AI coding agent that turns a topic into an animated drawing in the style of an old patent sheet: parts are sketched in one at a time on blueprint paper, each with a number and a leader line, small tokens travel along the connecting lines, and one plain sentence underneath tells you what just happened.</p>
+
+<p>The clever part is the order. A sheet does not start with the finished machine. It starts with one concrete case, shows where that simple version falls short, and only then draws in the part that fixes it — a cache becomes a drawer by the door that keeps recent answers, a queue becomes a rack of slots, a lock becomes an actual lock and key. The agent picks from a kit of 28 ready-made parts such as gears, gates, clocks and cabinets, lays out the sheet, checks it with a built-in linter, and renders frames to inspect its own work before handing it over. Small sheets run to three to six steps; bigger topics get eight to ten steps with gentle camera moves. When the animation ends, the finished sheet still explains the idea as a still picture.</p>
+
+<p>The result is flexible about where it lives. You can embed it in a web page as a single element with play, step and replay controls, save it as one standalone HTML file to send to someone, or export it as a GIF, MP4 or PNG for a README, a chat thread or a slide deck. There is even a ready-made shape for incident write-ups, so an outage postmortem can become a calm, blameless visual story instead of a long timeline nobody reads.</p>
+
+<h2>Who it helps</h2>
+<ul>
+<li><strong>Developers and technical writers</strong> who need a “how this works” visual for documentation, a README or a blog post, without opening a design tool.</li>
+<li><strong>Teachers and course makers</strong> who want one idea built up step by step, in plain words, rather than a finished diagram students have to decode backwards.</li>
+<li><strong>Teams writing postmortems</strong> who want the sequence of an incident — what broke, how it was noticed, what stopped it — shown clearly and without blame.</li>
+<li><strong>Speakers and creators</strong> who need a short looping explainer for slides or social posts, exported as a GIF or video.</li>
+</ul>
+
+<h2>How to install and use it</h2>
+<p>The skill lives in a public GitHub repository (linked below) and is installed into your agent&rsquo;s skills folder, either with the skills installer command shown in the repository or by cloning it there directly. You will need Node.js 18 or newer on your computer. That is enough to build and check sheets; one optional extra, the Playwright browser tool, lets the agent render preview frames to check its own drawing and is what powers the GIF, video and image exports, so most people will want it too.</p>
+<p>Once installed, you simply ask for a topic. The agent works out the chain of reasons behind it, chooses parts that fit, draws the sheet, lints it for overlaps and stray lines, looks at the rendered frames, and fixes what is unclear. You then choose the output: embedded in your page, a single HTML file, or an exported GIF, MP4 or PNG. Readers who prefer reduced motion simply see the finished sheet, and captions can be written in more than one language if your audience needs that.</p>
+
+<div class="box">
+<strong>Example prompt:</strong> “Use the blueprint skill to explain how a cache works, for our docs page. Keep it small, and also export it as a GIF for the README.”
+</div>
+
+<h2>Honest limits</h2>
+<ul>
+<li><strong>One mechanism per sheet.</strong> The format shines on a single idea. A whole system needs several linked sheets rather than one crowded drawing, which takes more planning.</li>
+<li><strong>It explains; it does not simulate.</strong> The parts are friendly metaphors — drawers, gears, gates — not a runnable model of your code, and the numbers on a sheet are only as accurate as the facts you give the agent.</li>
+<li><strong>Exports need the optional browser tool.</strong> Building and checking a sheet needs only Node.js, but GIF, MP4 and PNG exports rely on Playwright and a downloaded Chromium browser; on Linux, MP4 may also want ffmpeg installed.</li>
+<li><strong>Costs to know about.</strong> The skill itself is free and open source, and no paid image or video API and no GPU are involved — everything is drawn and rendered locally. You do still need an AI coding agent to drive it, which usually means a paid plan.</li>
+<li><strong>Expect a revision round or two.</strong> Layout is checked automatically, but whether the metaphor truly clicks for your readers is a judgement call, so plan to look at the draft and ask for tweaks.</li>
+</ul>
+
+<h2>Source and credit</h2>
+<p>Blueprint was created by <a href="https://github.com/intincrab/blueprint">intincrab</a> (Ajay Chauhan) and is released under the MIT licence; scenes you make with it are yours. Get the skill, browse its 21 worked examples and read the full setup guide in the original repository: <a href="https://github.com/intincrab/blueprint">github.com/intincrab/blueprint</a>. This page is an independent summary; the repository is the authoritative source.</p>
+
+<p>Want more like this? Browse the <a href="../skills.html">AI Skills Library</a> — 103 free skills for 3D, video, motion graphics, animation and sound — and check back here daily for the next skill spotlight.</p>
+
+<footer>
+<p><a href="../index.html">Manoj Verma — AI Tools &amp; Finance Blog</a> &bull; One AI skill spotlight every day.</p>
+</footer>
+</body>
+</html>
