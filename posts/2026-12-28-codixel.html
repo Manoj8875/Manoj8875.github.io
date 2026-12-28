@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codixel: Pixel Art From a Reference, Not From Imagination — Manoj Verma</title>
+<meta name="description" content="Codixel is a free AI agent skill that makes pixel art the honest way: start from a reference image, pixelate it, add bones, animate it, and check every step before moving on.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5970291566060627" crossorigin="anonymous"></script>
+<style>
+body{font-family:Georgia,serif;max-width:680px;margin:0 auto;padding:24px 18px;color:#222;line-height:1.7;background:#fff}
+a{color:#0b5fff;text-decoration:none} a:hover{text-decoration:underline}
+header{border-bottom:3px solid #0b5fff;padding-bottom:12px;margin-bottom:24px}
+h1{font-size:30px;margin:0 0 6px;line-height:1.3} header p{margin:0;color:#555;font-size:15px}
+h2{font-size:22px;margin-top:32px}
+ul,ol{padding-left:22px} li{margin:8px 0}
+.box{background:#f4f7ff;border-left:4px solid #0b5fff;padding:14px 18px;margin:20px 0}
+code{background:#f0f0f0;padding:2px 6px;border-radius:4px;font-size:15px}
+footer{border-top:1px solid #ddd;margin-top:40px;padding-top:12px;color:#777;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+<h1>Codixel: Pixel Art From a Reference, Not From Imagination</h1>
+<p>28 December 2026 &bull; AI skills &bull; <a href="../index.html">Home</a> &bull; <a href="../skills.html">AI Skills Library</a></p>
+</header>
+
+<p>Ask a coding agent to draw a dragon in pixel art and you will usually get a wobbly blob. That is not a talent problem — the agent is not a painter, it writes code. <strong>Codixel</strong> is a free skill built around that honest fact. Instead of inventing a character from imagination, it asks you for a reference image first, then turns that image into pixels, gives it bones so the parts can move, animates it, and shows you the result at every step so you can approve or correct it before anything is final.</p>
+
+<p>The workflow is deliberately slow in the right places. The background comes off first and you check the cut-out. Then the image is shrunk to sprite size and its colours are reduced to a small palette, with dithering only in the thin strip where two colours meet — enough to soften a sky or a cheek without turning the whole sprite grainy. If the subject moves, joints are placed on a numbered grid rather than guessed, and a colour-coded map shows which pixels belong to which bone, so a shoulder accidentally attached to the head is caught before animation, not after. Long bodies such as snakes, tails and dragons bend along a spine instead of rotating stiffly. The skill also carries ready-made methods for the things games actually need around a sprite: fire breath, smoke, beams, waterfalls, trees, gems that turn in the light, and colour ramps that shift hue as they darken so shading does not look flat and dead.</p>
+
+<p>What you receive first is only a preview — an animated GIF plus a numbered frame sheet. The game-ready sprite sheet, packed frames and file details come after you say the preview looks right. That one rule prevents the most common waste in AI art work: a full set of finished files built on a first draft nobody checked.</p>
+
+<h2>Who it helps</h2>
+<ul>
+<li><strong>Indie game makers</strong> who need sprites, characters, creatures, tiles and effects but cannot draw them by hand, and who would rather approve steps than gamble on one big generation.</li>
+<li><strong>Developers prototyping a game</strong> who want a character that actually walks, flaps or breathes fire, delivered as a proper sprite sheet with frame size and timing stated.</li>
+<li><strong>Creators and hobbyists</strong> turning their own drawings or photos into retro-style art for a game, a stream overlay or a profile picture.</li>
+<li><strong>Anyone tired of blurry AI pixel art</strong> — the banded colours, sprite-coloured outlines and rim light are there to keep edges crisp at small sizes.</li>
+</ul>
+
+<h2>How to install and use it</h2>
+<p>Codixel is installed by cloning its public GitHub repository (linked below) into your agent&rsquo;s skills folder — for Claude Code that is <code>~/.claude/skills/codixel</code> — and it loads on the next start. It runs when you ask for pixel art. The drawing itself is done by a small JavaScript core that ships with the skill, so Node.js is what loads and saves the PNG and GIF files on your computer; the same core can also run in a browser for canvas work.</p>
+<p>In use, expect questions before pixels. For anything complex — a character, a creature, wings, a face — the skill asks for a reference image and the size you need, rather than charging ahead. Simple objects such as a crate, a rock or an icon it will draw directly in code. Then it works one step at a time: background removal, pixelation, bones, animation, placement in the scene, and only at the end the packed sprite sheet. Say how it should look, for example &ldquo;realistic&rdquo;, and it follows that instead of inventing a style for you.</p>
+
+<div class="box">
+<strong>Example prompt:</strong> &ldquo;Use the codixel skill to turn this dragon picture into a 64-pixel sprite with a looping wing-flap animation. Show me each step before you pack the sprite sheet.&rdquo;
+</div>
+
+<h2>Honest limits</h2>
+<ul>
+<li><strong>You still need a good reference.</strong> The whole method stands on the image you bring. A muddy or tiny reference gives a muddy sprite, and for a published or sold game the reference must be yours or freely licensed — the skill will flag artwork that looks like someone else&rsquo;s.</li>
+<li><strong>It is not hands-off.</strong> Checking every step is the point, which means your time is part of the process. If you want one prompt and a finished asset with no review, this will feel slow.</li>
+<li><strong>Small sprites stay hard.</strong> Turning tiny parts makes jagged edges, so very small or fast-moving subjects may need the bones applied at full size first and pixelated frame by frame — better results, more steps.</li>
+<li><strong>Costs to know about.</strong> The skill itself is free and open source, and no paid image API and no GPU are involved — everything is drawn locally with code. You do still need an AI coding agent to drive it, which usually means a paid plan, and Node.js on your computer for saving files.</li>
+<li><strong>Sound is out of scope.</strong> The skill&rsquo;s own advice is to find real sound effects rather than generate them, so budget a separate step for audio.</li>
+</ul>
+
+<h2>Source and credit</h2>
+<p>Codixel was created by <a href="https://github.com/mankidev/codixel">mankidev</a> and is released under the MIT licence. Get the skill, see the step-by-step examples — a dragon, a leopard&rsquo;s spine, fire and waterfall effects — and read the full guide in the original repository: <a href="https://github.com/mankidev/codixel">github.com/mankidev/codixel</a>. This page is an independent summary; the repository is the authoritative source.</p>
+
+<p>Want more like this? Browse the <a href="../skills.html">AI Skills Library</a> — 103 free skills for 3D, video, motion graphics, animation and sound — and check back here daily for the next skill spotlight.</p>
+
+<footer>
+<p><a href="../index.html">Manoj Verma — AI Tools &amp; Finance Blog</a> &bull; One AI skill spotlight every day.</p>
+</footer>
+</body>
+</html>
