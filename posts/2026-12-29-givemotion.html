@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>givemotion: Ask Your AI Agent for a Video, Get a Finished MP4 — Manoj Verma</title>
+<meta name="description" content="givemotion is a free, open-source video engine that lets an AI agent build motion graphics from plain HTML and render them to MP4 — launch videos, explainers, charts and vertical shorts, with exact text and logos.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5970291566060627" crossorigin="anonymous"></script>
+<style>
+body{font-family:Georgia,serif;max-width:680px;margin:0 auto;padding:24px 18px;color:#222;line-height:1.7;background:#fff}
+a{color:#0b5fff;text-decoration:none} a:hover{text-decoration:underline}
+header{border-bottom:3px solid #0b5fff;padding-bottom:12px;margin-bottom:24px}
+h1{font-size:30px;margin:0 0 6px;line-height:1.3} header p{margin:0;color:#555;font-size:15px}
+h2{font-size:22px;margin-top:32px}
+ul,ol{padding-left:22px} li{margin:8px 0}
+.box{background:#f4f7ff;border-left:4px solid #0b5fff;padding:14px 18px;margin:20px 0}
+code{background:#f0f0f0;padding:2px 6px;border-radius:4px;font-size:15px}
+footer{border-top:1px solid #ddd;margin-top:40px;padding-top:12px;color:#777;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+<h1>givemotion: Ask Your AI Agent for a Video, Get a Finished MP4</h1>
+<p>29 December 2026 &bull; AI skills &bull; <a href="../index.html">Home</a> &bull; <a href="../skills.html">AI Skills Library</a></p>
+</header>
+
+<p>AI video generators paint every frame from scratch. That is wonderful for footage of things never filmed, and frustrating when you need one specific video: ask for one word to be fixed and the whole clip is made again, with something else changed. Text comes out misspelled, logos warp, and every attempt is paid for. <strong>givemotion</strong> takes the other road. It is a free, open-source video engine that lets an AI agent such as Claude Code, Codex or Cursor build a video the way a motion designer would — from your real logo file, your fonts, your exact words and numbers, shapes, a camera and your music — then play it back and record it frame by frame into a finished MP4.</p>
+
+<p>A video is one plain HTML file with no build step, which suits agents well because they already write HTML, CSS and JavaScript fluently. The clever part is that the agent can check its own work. A <code>check</code> pass flags text that is cut off, off screen, covered, overlapping, too small or low in contrast, as well as pacing faults such as long dead stretches or text that leaves before you can read it — and says how to fix each one. A <code>snapshot</code> command picks the settled moments of each scene into one contact sheet, so the agent sees the whole video at a glance instead of guessing timestamps. Motion tools are built in rather than hand-coded: camera moves, 3D worlds, shape morphs, elements flying from one scene into the next, more than 25 transitions, kinetic type, particle bursts, live line charts the camera can ride, and cuts that land on the music&rsquo;s beats. The skill pack adds the craft — technique recipes, named looks, genre guides and bundled fonts so renders look the same on every machine.</p>
+
+<p>Because the video is built from real pieces, changing one thing changes only that thing. &ldquo;Make the title blue&rdquo; turns the title blue and leaves the rest exactly as approved, and only the one- or two-second stretch the change touches is rendered again, so a small fix usually takes seconds. Render it tomorrow and you get the same video. Swap the name, numbers or language and you can produce many versions from one source file. The project&rsquo;s own showcase shows twelve styles — paper-cut, synthwave, isometric, cartoon explainer, maths diagram, pixel art and more — each a 12-second 1080p video made by a fresh agent from a short brief.</p>
+
+<h2>Who it helps</h2>
+<ul>
+<li><strong>Indie makers and small teams</strong> who need launch videos, app promos and UI demos — including a cursor that clicks the real button — without hiring a motion designer or paying per second of video.</li>
+<li><strong>Creators</strong> making explainers, animated charts from their own numbers, and vertical shorts for TikTok, Reels and Shorts with word-by-word captions.</li>
+<li><strong>Developers and teachers</strong> who want code explainers, maths diagrams and title sequences where every word and number must be exactly right.</li>
+<li><strong>Editors</strong> who want transparent overlays (ProRes 4444 or WebM) to drop into Premiere, DaVinci Resolve or Final Cut.</li>
+</ul>
+
+<h2>How to install and use it</h2>
+<p>You need Node.js 20 or newer and <code>ffmpeg</code>; Chrome is found on your machine or downloaded for you. In your project folder, run <code>npx givemotion init my-video</code> to get a starter video plus the instructions your agent needs — or simply ask your agent, &ldquo;Set up givemotion in this folder.&rdquo; If you already have a project, <code>npx givemotion skill</code> adds just the agent instructions (for Claude Code, Codex, Cursor and others), and <code>--global</code> installs them once for every project on the machine. There is also a Claude Code plugin route and a Skills CLI route in the repository. Run <code>npx givemotion doctor</code> to check your setup.</p>
+<p>Then describe the video in plain words. The agent writes it, runs the checks, looks at the frames, fixes what is off and renders <code>out/video.mp4</code>. You can watch and scrub it live with <code>npx givemotion dev my-video</code>, and ask for changes the way you would ask a motion designer — &ldquo;hold the chart two seconds longer&rdquo; — with only the affected part re-rendered.</p>
+
+<div class="box">
+<strong>Example prompt:</strong> &ldquo;Make a 20-second launch video for our app. Use our logo and colours, show the three main features with a moving camera, and put music under it. Render it to MP4.&rdquo;
+</div>
+
+<h2>Honest limits</h2>
+<ul>
+<li><strong>It does not generate footage.</strong> It cannot film a photorealistic dog on a beach. If you need generated footage, make that clip with a video model and have the agent place it inside a givemotion video.</li>
+<li><strong>It is not instant.</strong> In the project&rsquo;s own tests, each 12-second style video took roughly 10 to 17 minutes of agent work (the 3D explainer took about 45 minutes, mostly WebGL running on the CPU) and well over a hundred thousand tokens. A good brief matters.</li>
+<li><strong>Costs to know about.</strong> givemotion itself is free and MIT-licensed — no account, no seats, no fee per video, and no GPU is required; it renders on your own computer. You do still pay for your AI agent as you already do, and those tokens are the real cost.</li>
+<li><strong>Setup is a developer&rsquo;s setup.</strong> Node.js, ffmpeg and a terminal are involved, even if your agent runs the commands for you. On a phone-only workflow this is not a fit.</li>
+<li><strong>Young project.</strong> The published tests are the project&rsquo;s own, run in late 2026 on pre-1.0 versions. Treat the style gallery as a showcase of what is possible, not a guarantee for every brief.</li>
+</ul>
+
+<h2>Source and credit</h2>
+<p>givemotion was created by <a href="https://github.com/leonardogrig">Leonardo Grigorio</a> as an independent project and is released under the MIT licence. Get the engine, watch the full test videos and read the research at <a href="https://givemotion.org">givemotion.org</a>, and find the source in the original repository: <a href="https://github.com/givemotion/givemotion">github.com/givemotion/givemotion</a>. This page is an independent summary; the repository is the authoritative source.</p>
+
+<p>Want more like this? Browse the <a href="../skills.html">AI Skills Library</a> — 103 free skills for 3D, video, motion graphics, animation and sound — and check back here daily for the next skill spotlight.</p>
+
+<footer>
+<p><a href="../index.html">Manoj Verma — AI Tools &amp; Finance Blog</a> &bull; One AI skill spotlight every day.</p>
+</footer>
+</body>
+</html>
