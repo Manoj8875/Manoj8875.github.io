@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blender Anything: Film a Room on Your Phone, Get It Back in Blender at Real Size — Manoj Verma</title>
+<meta name="description" content="Blender Anything is a free, open-source agent skill that rebuilds a real place in Blender from a phone video — solved camera, real-world measurements in metres, matched light, and an honest list of what was measured and what was guessed.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5970291566060627" crossorigin="anonymous"></script>
+<style>
+body{font-family:Georgia,serif;max-width:680px;margin:0 auto;padding:24px 18px;color:#222;line-height:1.7;background:#fff}
+a{color:#0b5fff;text-decoration:none} a:hover{text-decoration:underline}
+header{border-bottom:3px solid #0b5fff;padding-bottom:12px;margin-bottom:24px}
+h1{font-size:30px;margin:0 0 6px;line-height:1.3} header p{margin:0;color:#555;font-size:15px}
+h2{font-size:22px;margin-top:32px}
+ul,ol{padding-left:22px} li{margin:8px 0}
+.box{background:#f4f7ff;border-left:4px solid #0b5fff;padding:14px 18px;margin:20px 0}
+code{background:#f0f0f0;padding:2px 6px;border-radius:4px;font-size:15px}
+footer{border-top:1px solid #ddd;margin-top:40px;padding-top:12px;color:#777;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+<h1>Blender Anything: Film a Room on Your Phone, Get It Back in Blender at Real Size</h1>
+<p>30 December 2026 &bull; AI skills &bull; <a href="../index.html">Home</a> &bull; <a href="../skills.html">AI Skills Library</a></p>
+</header>
+
+<p>Measuring a room properly is slow, and modelling it from scratch in Blender is slower. <strong>Blender Anything</strong> (the repository is called <code>blender-anything</code>) tries to close that gap with something you already carry: a phone video. Walk around a real place while filming, hand the clip to your AI coding agent, and the skill guides the agent through working out where the camera was in each frame, measuring the walls, floor and furniture, rebuilding the scene as ordinary editable geometry in Blender, matching the light to your footage, and — this is the part worth trusting — telling you plainly which numbers it measured, which it estimated, and which it simply guessed.</p>
+
+<p>Scale is the hard problem in any reconstruction from video, so the skill anchors everything to one known size: floor tiles, a brick course, a door height. Give it that single measurement and the whole scene comes out in metres. If you happen to own a robot vacuum that maps your home, a screenshot of its floor plan works as an independent check on the room&rsquo;s outline and scale; in the project&rsquo;s own example, the vacuum map and the tile measurement agreed to within about 5 per cent. A phone LiDAR scan or a photogrammetry model can be handed over too, as a check on shape or even as the source of the camera positions. The workflow itself is methodical rather than magical: pull frames, mark corners and tile joints in each one, solve for the cameras and surfaces that explain all the marks at once, build the scene with a Python script, fit the phone&rsquo;s exposure and lens glow, then compare renders against the original frames and fix what differs, round after round. The result is a <code>.blend</code> file with a camera that follows your phone&rsquo;s path — geometry you can select, move, re-light and render from new angles, not a baked picture.</p>
+
+<h2>Who it helps</h2>
+<ul>
+<li><strong>Homeowners and renters</strong> planning a renovation or checking whether furniture will fit, who want their actual room at real size instead of a rough sketch.</li>
+<li><strong>3D artists and indie film-makers</strong> who need a real location as a set — matched to footage they already shot, with the same camera move.</li>
+<li><strong>Shopkeepers, estate agents and architects</strong> who want a quick, editable model of a room, shopfront or street without survey equipment.</li>
+<li><strong>Blender learners</strong> who find the modelling step the barrier, and would rather start from their own room and learn by editing it.</li>
+</ul>
+
+<h2>How to install and use it</h2>
+<p>You need Blender 5, <code>ffmpeg</code> and Python 3.10 or newer, all free. In Claude Code, install it as a plugin with two commands: <code>/plugin marketplace add TiElixir/blender-anything</code>, then <code>/plugin install blender-anything@blender-anything</code>. Other agents that read <code>SKILL.md</code> folders can use the <code>skills/blender-anything</code> folder from the repository directly, though only Claude Code has been tried so far. The agent installs the Python packages it needs into a local <code>.venv</code> inside your project, leaving your other Python installs alone.</p>
+<p>Filming well matters more than anything after it. Walk rather than just turning on the spot, because depth comes from seeing things from two places. Move slowly, keep the lights on, let each part of the scene stay in view for a few seconds, include the floor and something of known size, and finish where you started. Then give the agent the video, the one known measurement, and anything extra you have — a vacuum floor plan or a LiDAR scan if available.</p>
+
+<div class="box">
+<strong>Example prompt:</strong> &ldquo;Rebuild this room in Blender from living-room.mp4. The floor tiles are 60 cm, and floorplan.jpg is my robot vacuum&rsquo;s map.&rdquo;
+</div>
+
+<h2>Honest limits</h2>
+<ul>
+<li><strong>It is not one-click.</strong> The agent marks points, reads error reports and goes round several times; a detailed room can take an hour or more of agent work, and those tokens are a real cost even though the skill itself is free and MIT-licensed.</li>
+<li><strong>Accuracy is good, not survey-grade.</strong> On the project&rsquo;s clean test scenes, typical camera position error was under 2 cm; on a real 33-second clip, room sizes came out within about 5 per cent of a careful hand-tuned solve. Blurred, dark or cluttered footage will do worse.</li>
+<li><strong>Some subjects defeat it.</strong> Rooms, shops, facades, streets and boxy furniture work well; trees, terrain, water, crowds, mirrors and glass walls work badly — photogrammetry or Gaussian splatting suits those better. Cloth folds and small clutter are approximated to resemble the original, and anything the video never shows is a labelled guess.</li>
+<li><strong>Privacy cuts both ways.</strong> The scripts run on your own computer and no GPU is required, but your agent does see the frames it looks at, so its provider&rsquo;s privacy terms apply to your footage. Film only places you are allowed to film, and ask before modelling someone else&rsquo;s home.</li>
+<li><strong>Young and lightly tested.</strong> So far it has been tried with one agent setup; other agents and phone scan exports are untested. Treat the showcase as evidence of what is possible, not a promise for every clip.</li>
+</ul>
+
+<h2>Source and credit</h2>
+<p>Blender Anything was created by <a href="https://github.com/TiElixir">TiElixir</a> and is released under the MIT licence. Find the skill, the sample scenes to practise on, and the full documentation in the original repository: <a href="https://github.com/TiElixir/blender-anything">github.com/TiElixir/blender-anything</a>. This page is an independent summary; the repository is the authoritative source.</p>
+
+<p>Want more like this? Browse the <a href="../skills.html">AI Skills Library</a> — 103 free skills for 3D, video, motion graphics, animation and sound — and check back here daily for the next skill spotlight.</p>
+
+<footer>
+<p><a href="../index.html">Manoj Verma — AI Tools &amp; Finance Blog</a> &bull; One AI skill spotlight every day.</p>
+</footer>
+</body>
+</html>
