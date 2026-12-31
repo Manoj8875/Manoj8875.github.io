@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sketch-to-3d: Your 3D Model Draws Itself in Marker, Then Becomes Real — Manoj Verma</title>
+<meta name="description" content="sketch-to-3d is a free, open-source agent skill that turns any 3D model into a hand-drawn marker sketch that draws itself on, then wipes to the real render — as a video at any size, or a live version for your website.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5970291566060627" crossorigin="anonymous"></script>
+<style>
+body{font-family:Georgia,serif;max-width:680px;margin:0 auto;padding:24px 18px;color:#222;line-height:1.7;background:#fff}
+a{color:#0b5fff;text-decoration:none} a:hover{text-decoration:underline}
+header{border-bottom:3px solid #0b5fff;padding-bottom:12px;margin-bottom:24px}
+h1{font-size:30px;margin:0 0 6px;line-height:1.3} header p{margin:0;color:#555;font-size:15px}
+h2{font-size:22px;margin-top:32px}
+ul,ol{padding-left:22px} li{margin:8px 0}
+.box{background:#f4f7ff;border-left:4px solid #0b5fff;padding:14px 18px;margin:20px 0}
+code{background:#f0f0f0;padding:2px 6px;border-radius:4px;font-size:15px}
+footer{border-top:1px solid #ddd;margin-top:40px;padding-top:12px;color:#777;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+<h1>sketch-to-3d: Your 3D Model Draws Itself in Marker, Then Becomes Real</h1>
+<p>31 December 2026 &bull; AI skills &bull; <a href="../index.html">Home</a> &bull; <a href="../skills.html">AI Skills Library</a></p>
+</header>
+
+<p>Product designers have a lovely trick for showing an idea: they sketch it in front of you, loose circles first, then the box it sits in, then darker lines, marker shading, a wash of colour — and only at the end do you see the finished thing. <strong>sketch-to-3d</strong> gives that same reveal to a 3D model you already have. Hand it a model file and your AI agent produces a short video, about seven seconds, in which the object appears to be drawn by hand on paper in exactly that order — circles on the round parts, construction guides, outer lines, a faint pencil pass, firmer tracing, marker fill with a hatched shadow, colour — and then the drawing wipes away into the real 3D render. It is a small effect, but it is the kind that makes people stop scrolling, because it tells a story (idea, then object) instead of just showing a spinning product.</p>
+
+<p>The skill accepts the model formats people actually have lying around — GLB, GLTF, OBJ, FBX, STL, PLY, USDZ, 3MF and DAE — as well as objects built in three.js code and existing three.js scenes. You choose the frame shape freely: vertical for a Short or Reel, square for a feed post, widescreen, even 4K. There are four paper-and-ink looks (white paper, red sheet, pencil, blueprint), you can skip the colour stage, end on the sketch alone, or ask for a see-through version of the video so the drawing can be laid over other footage in an editor. And if a video is not what you need, the same engine builds a live version for a web page: the sketch draws itself in when the page loads, when it scrolls into view, tied to scrolling, on hover or on click — and can finish by letting the visitor drag to spin the real model. Sensibly, people who have turned off motion in their system settings simply see the finished render straight away.</p>
+
+<h2>Who it helps</h2>
+<ul>
+<li><strong>Sellers and makers</strong> with a 3D model of a product — a chair, a kettle, a lamp — who want a scroll-stopping reveal for social media or a product page without hiring a motion designer.</li>
+<li><strong>3D artists and three.js developers</strong> who want to present a model or a code-built object as a designer's sketch first and a render second, for a portfolio or a launch post.</li>
+<li><strong>Teachers and explainers</strong> showing how a designed object is constructed, since the drawing literally follows the order a designer would use.</li>
+<li><strong>Indie builders</strong> who already use an AI coding agent and want a polished visual asset from a plain-language request, with stills of each stage to approve before anything is rendered.</li>
+</ul>
+
+<h2>How to install and use it</h2>
+<p>You need Claude Code, Node 18 or newer, git and ffmpeg — all free. Clone the repository into your skills folder with <code>git clone https://github.com/dannystuart/sketch-to-3d.git ~/.claude/skills/sketch-to-3d</code>, run <code>pnpm install</code> (or <code>npm install</code>) inside it, then <code>npx playwright install chromium</code> to fetch the browser the skill draws in — a one-time download of roughly 500 MB. Start a fresh Claude Code session and the skill is picked up. There is a built-in test that renders five stage pictures of a desk lamp so you can confirm everything works before trusting it with your own model.</p>
+<p>After that, plain words are enough. The agent chooses size, paper and framing, shows you a still of each stage first so you can correct the angle or crop, and only then makes the video or the web version. You do not strictly need the agent, either: the same scripts run directly from the terminal, for example <code>node scripts/render.mjs chair.glb --out chair --size 1080x1080</code> for a square video, or <code>node scripts/web.mjs</code> for the website version. Every run also writes a small report with warnings and self-checks, so problems like a display stand being drawn as part of the object are flagged rather than silently shipped.</p>
+
+<div class="box">
+<strong>Example prompt:</strong> &ldquo;Make a marker sketch video of chair.glb, square, for Instagram — show me the stage stills first, then render it.&rdquo;
+</div>
+
+<h2>Honest limits</h2>
+<ul>
+<li><strong>You need a model first.</strong> This skill presents a 3D object beautifully; it does not create one from a photo or a description. If you have no model, you need a different tool before this one.</li>
+<li><strong>Free skill, not free everything.</strong> The skill is MIT-licensed and runs on your own computer with no GPU and no paid API, but the agent driving it still costs whatever your agent plan costs, and the first install downloads about 500 MB of browser.</li>
+<li><strong>Messy models need a nudge.</strong> A model merged into one piece, one that includes its floor or stand, or one with clear glass parts may draw oddly at first; the skill has options to drop parts or hide materials, and its warnings tell you when to use them — but expect one round of checking the stills.</li>
+<li><strong>Organic shapes are the weak spot.</strong> The construction circles suit designed, manufactured objects; on a lumpy organic form they can land in strange places, which is why there is an option to switch them off.</li>
+<li><strong>Web previews need a local server.</strong> The website version cannot be previewed by double-clicking the file, because browsers will not load the model from disk; serving the folder over http locally takes one short command, but it is a step beginners may trip on.</li>
+</ul>
+
+<h2>Source and credit</h2>
+<p>sketch-to-3d was created by <a href="https://github.com/dannystuart">dannystuart</a> and is released under the MIT licence. Find the skill, a live demo, and the full documentation in the original repository: <a href="https://github.com/dannystuart/sketch-to-3d">github.com/dannystuart/sketch-to-3d</a>. This page is an independent summary; the repository is the authoritative source.</p>
+
+<p>Want more like this? Browse the <a href="../skills.html">AI Skills Library</a> — 103 free skills for 3D, video, motion graphics, animation and sound — and check back here daily for the next skill spotlight.</p>
+
+<footer>
+<p><a href="../index.html">Manoj Verma — AI Tools &amp; Finance Blog</a> &bull; One AI skill spotlight every day.</p>
+</footer>
+</body>
+</html>
