@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>image-to-sculpt: One Picture In, a Measured 3D Sculpt Out — Manoj Verma</title>
+<meta name="description" content="image-to-sculpt is a free, open-source agent skill that turns one image of a character, figurine or product into a watertight 3D sculpt, checked against that image, with a Blender timelapse of the whole build.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5970291566060627" crossorigin="anonymous"></script>
+<style>
+body{font-family:Georgia,serif;max-width:680px;margin:0 auto;padding:24px 18px;color:#222;line-height:1.7;background:#fff}
+a{color:#0b5fff;text-decoration:none} a:hover{text-decoration:underline}
+header{border-bottom:3px solid #0b5fff;padding-bottom:12px;margin-bottom:24px}
+h1{font-size:30px;margin:0 0 6px;line-height:1.3} header p{margin:0;color:#555;font-size:15px}
+h2{font-size:22px;margin-top:32px}
+ul,ol{padding-left:22px} li{margin:8px 0}
+.box{background:#f4f7ff;border-left:4px solid #0b5fff;padding:14px 18px;margin:20px 0}
+code{background:#f0f0f0;padding:2px 6px;border-radius:4px;font-size:15px}
+footer{border-top:1px solid #ddd;margin-top:40px;padding-top:12px;color:#777;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+<h1>image-to-sculpt: One Picture In, a Measured 3D Sculpt Out</h1>
+<p>1 January 2027 &bull; AI skills &bull; <a href="../index.html">Home</a> &bull; <a href="../skills.html">AI Skills Library</a></p>
+</header>
+
+<p>Ask most tools for &ldquo;a 3D model of this picture&rdquo; and you get a mesh with no explanation. The back is invented, nobody checks how well it matches, and if a generated side view quietly changed the pose, a chunk of the model can be carved away without anyone noticing. <strong>image-to-sculpt</strong> takes the opposite approach: it treats your picture as evidence. The photo&rsquo;s outline, surface direction and depth govern the parts the photo can see, in the photo&rsquo;s own camera. The unseen sides are completed from generated views &mdash; but those views are never simply trusted. Each one&rsquo;s real camera angle is found by search rather than taken from the prompt, a view that disagrees with the others is rejected with its reason recorded, and one view is held out entirely so the final check is not marking its own homework.</p>
+
+<p>The build itself is deliberately unglamorous, in a good way. Instead of one magic generation, the agent runs many small, recorded passes &mdash; a rough hull first, then broad forms, then surface, then detail and polish &mdash; and every pass is saved as a step. At the end you get more than a model: GLB, OBJ and STL files for use elsewhere, a Blender file with your photo set as the camera background, a 360-degree turntable, and a timelapse replaying the whole build from first block to finished sculpt, with the reference beside it. Every view also gets a check sheet comparing silhouette, outline and surface against its reference, rather than a single vague quality score. Inputs are flexible, too: an AI character render, a photo of a real figurine, a cut-out PNG, several photos of the same object, a sketch that is first restyled into a render, or even just an idea turned into a starting image.</p>
+
+<h2>Who it helps</h2>
+<ul>
+<li><strong>Character and figurine creators</strong> who have concept art or a render and want a printable, watertight model whose match to the artwork can actually be inspected.</li>
+<li><strong>Sellers and collectors</strong> photographing a toy, statue or product who want a 3D version for a listing, a turntable video, or a print.</li>
+<li><strong>3D artists</strong> tired of black-box image-to-3D results, who would rather see each step, each rejected view, and each measurement before trusting the mesh.</li>
+<li><strong>Content makers</strong> who want the process itself: the recorded build becomes a timelapse ending in a full turn, ready to post.</li>
+</ul>
+
+<h2>How to install and use it</h2>
+<p>The skill works with several coding agents. In Claude Code, add it from the plugin marketplace with <code>claude plugin marketplace add gokayfem/image-to-sculpt</code>, then <code>claude plugin install image-to-sculpt@image-to-sculpt</code>. For Codex, Cursor, Gemini CLI, Copilot and others, <code>npx skills add gokayfem/image-to-sculpt</code> handles it, and the repository documents manual routes for each agent as well. You will also need Python 3.10 or newer with a few common scientific libraries, Blender 5.2 or newer and ffmpeg for the replay films, and a fal API key for the mask, depth, normal and generated-view calls. A built-in doctor command checks the whole setup without ever printing your key.</p>
+<p>Once installed, ask in plain words and let the agent run the stages: it scaffolds a case from your image, shows a labelled sheet at each checkpoint for you to approve, generates or imports the extra views, fits the sculpt, checks it, and finishes in Blender. If you prefer the terminal, the same pipeline is a single script &mdash; scaffold a case, then run it &mdash; and each stage can also be run on its own when you want to redo just one part.</p>
+
+<div class="box">
+<strong>Example prompt:</strong> &ldquo;Turn this character render into a printable 3D model, check how well it matches the artwork, and show me a timelapse of how it was built.&rdquo;
+</div>
+
+<h2>Honest limits</h2>
+<ul>
+<li><strong>It is not free to run.</strong> The skill itself is MIT-licensed, but the generated views, masks, depth and normals go through a paid fal API key; the author puts a typical case at about $2. A per-case budget cap and recorded request IDs help, but budget for it.</li>
+<li><strong>Setup is real work.</strong> Python libraries, a recent Blender, ffmpeg and an API key all need to be in place before the first sculpt; this is a tool for people comfortable with a coding agent, not a one-tap phone app.</li>
+<li><strong>Some subjects are out of scope.</strong> Whole scenes and rooms, hair-thin structures, and transparent or mirror materials are explicitly not supported, and the skill is meant to say so before starting rather than fail halfway.</li>
+<li><strong>The unseen side is still an educated completion.</strong> Generated views are screened and measured, which catches the worst inventions, but the back of a subject photographed from the front remains an interpretation, not a fact.</li>
+<li><strong>Your agent still costs money.</strong> On top of the API calls, the coding agent driving the pipeline costs whatever your plan costs, and a careful build with checkpoints takes your attention as well as compute.</li>
+</ul>
+
+<h2>Source and credit</h2>
+<p>image-to-sculpt was created by <a href="https://github.com/gokayfem">gokayfem</a> and is released under the MIT licence. Find the skill, examples, and the full documentation in the original repository: <a href="https://github.com/gokayfem/image-to-sculpt">github.com/gokayfem/image-to-sculpt</a>. This page is an independent summary; the repository is the authoritative source.</p>
+
+<p>Want more like this? Browse the <a href="../skills.html">AI Skills Library</a> — 103 free skills for 3D, video, motion graphics, animation and sound — and check back here daily for the next skill spotlight.</p>
+
+<footer>
+<p><a href="../index.html">Manoj Verma — AI Tools &amp; Finance Blog</a> &bull; One AI skill spotlight every day.</p>
+</footer>
+</body>
+</html>
