@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unrender: Turn a Photograph Back Into Editable Blender Code — Manoj Verma</title>
+<meta name="description" content="Unrender is a free, open-source agent skill that rebuilds a photographed object, street or room as plain Blender Python code, checks each layer against the photo, and renders views the camera never saw.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5970291566060627" crossorigin="anonymous"></script>
+<style>
+body{font-family:Georgia,serif;max-width:680px;margin:0 auto;padding:24px 18px;color:#222;line-height:1.7;background:#fff}
+a{color:#0b5fff;text-decoration:none} a:hover{text-decoration:underline}
+header{border-bottom:3px solid #0b5fff;padding-bottom:12px;margin-bottom:24px}
+h1{font-size:30px;margin:0 0 6px;line-height:1.3} header p{margin:0;color:#555;font-size:15px}
+h2{font-size:22px;margin-top:32px}
+ul,ol{padding-left:22px} li{margin:8px 0}
+.box{background:#f4f7ff;border-left:4px solid #0b5fff;padding:14px 18px;margin:20px 0}
+code{background:#f0f0f0;padding:2px 6px;border-radius:4px;font-size:15px}
+footer{border-top:1px solid #ddd;margin-top:40px;padding-top:12px;color:#777;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+<h1>Unrender: Turn a Photograph Back Into Editable Blender Code</h1>
+<p>2 January 2027 &bull; AI skills &bull; <a href="../index.html">Home</a> &bull; <a href="../skills.html">AI Skills Library</a></p>
+</header>
+
+<p>Most image-to-3D tools hand you a mesh and stop there. If the shape is wrong from another angle, or you want to move a chair, change the light or drive the camera down the road, you are stuck with whatever the model guessed. <strong>Unrender</strong> works the other way round: it turns one or more photographs of an object, a street or an indoor scene into ordinary Blender Python code. That code rebuilds the scene from scratch every time it runs, renders it photorealistically in Cycles from the photograph&rsquo;s own camera, and then renders views the photograph never showed &mdash; a turntable, a camera orbit, or a drive along the road.</p>
+
+<p>The rebuild happens in layers, and each layer has to earn its place before the next begins. First the camera: lens and position worked out from straight lines and known sizes in the photo. Then the layout, with each object placed as a simple box. Then the geometry itself, modelled part by part as a plain white model. Only after that come materials and lighting &mdash; surfaces, sun, sky and lamps &mdash; and finally the camera effects that make a phone photo look like a phone photo: exposure, tone, blur and noise. At every stage the agent renders from the photograph&rsquo;s camera and compares side by side, and it also checks views away from that camera, because a wrong depth or a missing back is exactly what a single matching view can hide. Deliberately, there is no depth-estimation network, no image-to-3D model and no imported ready-made mesh in the process: detail is built as real geometry, textures come from free CC0 libraries such as Poly Haven or from crops of the photograph, and the code &mdash; not a saved <code>.blend</code> file &mdash; stays the single source of truth.</p>
+
+<h2>Who it helps</h2>
+<ul>
+<li><strong>3D and Blender artists</strong> who want a photographed room, object or street as a scene they can actually edit &mdash; move things, relight them, change the camera &mdash; instead of a frozen mesh.</li>
+<li><strong>Architects, interior designers and set designers</strong> who have photos of a real space and want to test new layouts, furniture or lighting inside a rebuild of it.</li>
+<li><strong>Film-makers and content creators</strong> who want new shots from an old photo: an orbit around a subject, a walk to a desk, or a drive down a road that exists only as one still image.</li>
+<li><strong>Programmers learning Blender</strong>, because the finished scene is readable Python, organised entity by entity, with measured values kept as data &mdash; a worked example you can rerun and pull apart.</li>
+</ul>
+
+<h2>How to install and use it</h2>
+<p>Unrender is an agent skill, so it runs inside a coding agent rather than as a standalone app. The author&rsquo;s install script clones the skill, together with a companion skill that runs the separate work sessions, into your agent&rsquo;s skills folder for Codex and links them for Claude Code; running it again updates both. If you prefer, you can clone both repositories by hand into the same folder. Either way you will need Blender 5.1, Python 3.12 with a handful of common scientific libraries, FFmpeg, tmux and the Codex command-line tool. The installer reports anything missing but does not install it for you, and on the first run the agent records where your Blender and Python live.</p>
+<p>Once installed, you invoke it with a photo and, if you like, the video you want at the end. A main agent plans the work and reviews it, while a fresh session handles each stage &mdash; design, camera and layout, geometry, materials and lighting, camera effects, then delivery &mdash; rendering, comparing with the photograph and revising until the main agent accepts that stage. The repository includes finished examples with their scene code and the exact commands to render their stills and videos, including a bedroom, a suspension bridge seen through a windscreen, a gull on a lakeside railing and a road tunnel.</p>
+
+<div class="box">
+<strong>Example prompt:</strong> &ldquo;/unrender road.jpg and render a video of driving&rdquo; &mdash; or, for an object, &ldquo;/unrender cake.png and render a turntable video of material, normal and wireframe&rdquo;.
+</div>
+
+<h2>Honest limits</h2>
+<ul>
+<li><strong>It is slow, careful work, not a one-click conversion.</strong> Layer-by-layer modelling with render-and-compare rounds takes many agent sessions; expect a project measured in hours of compute and review, not minutes.</li>
+<li><strong>Your agent and renders cost money and hardware.</strong> The skill itself is MIT-licensed and free, but the coding agent driving it costs whatever your plan costs, and photorealistic Cycles renders are far happier on a decent graphics card than on a basic laptop.</li>
+<li><strong>Setup is a real checklist.</strong> A specific Blender version, Python libraries, FFmpeg, tmux and the Codex tool all need to be in place first; this suits people already comfortable with a coding agent and a terminal.</li>
+<li><strong>The unseen side is still an interpretation.</strong> Generated views help fill in what the photograph does not show, and off-camera checks catch wrong depth, but the back of an object photographed from the front remains a reasoned guess, not a measurement.</li>
+<li><strong>Reference photos stay your responsibility.</strong> The project&rsquo;s own rules say not to publish full reference photographs or third-party test images, so only feed it pictures you have the right to use.</li>
+</ul>
+
+<h2>Source and credit</h2>
+<p>Unrender was created by Qing Shuai (<a href="https://github.com/chingswy">chingswy</a>) and is released under the MIT licence. Find the skill, the worked examples and the full documentation in the original repository: <a href="https://github.com/chingswy/unrender">github.com/chingswy/unrender</a>. This page is an independent summary; the repository is the authoritative source.</p>
+
+<p>Want more like this? Browse the <a href="../skills.html">AI Skills Library</a> &mdash; 103 free skills for 3D, video, motion graphics, animation and sound &mdash; and check back here daily for the next skill spotlight.</p>
+
+<footer>
+<p><a href="../index.html">Manoj Verma — AI Tools &amp; Finance Blog</a> &bull; One AI skill spotlight every day.</p>
+</footer>
+</body>
+</html>
